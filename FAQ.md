@@ -10,3 +10,6 @@ For instance, if I want to create several chat rooms, each user possibly connect
 **A1:** The main loop is inside ``WebsocketWSGIServer.__call__``. Note that a client connecting via the WS protocol remains in that loop forever. Only until he leaves the page containing the connecting Javascript code, this main loop is exited, normally via a thrown exception.
 **A2:** This is done in ``WebSocketRunServer.upgrade_websocket`` or ``uWSGIWebsocketServer.upgrade_websocket`` depending on the mode. Please refer to Roberto's talk at PyCon 2013 for details.
 **A3:** This is done inside the main loop. Check for ``recvmsg`` and ``sendmsg``. They refer to messages received through the websocket or via Redis.
+
+
+**Q:** How can I receive messages that were sent from client (Javascript) using ws protocol? In the given chat example messages are received through standard HTTP protocol using POST method.
